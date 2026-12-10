@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jiratchaya Somyarat — Concept &amp; Experience Designer</title>
+<meta name="description" content="Portfolio of Jiratchaya Somyarat, concept and experience designer based in Birmingham, UK.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: editorial "slides" stacked down one page — split photo/text panels, big type, mono meta rows. */
+:root{
+  --paper:#F2F1EE;
+  --white:#FFFFFF;
+  --ink:#141414;
+  --ink-2:#4A4844;
+  --ink-3:#8A8781;
+  --line:rgba(20,20,20,.14);
+  --black:#0E0E0E;
+  --orange:#E0611F;
+  --sans:"Poppins", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --mono:"Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--orange);color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1.55}
+.serif{font-family:var(--serif);font-weight:400}
+.big{font-family:var(--sans);font-weight:800;letter-spacing:-.035em;line-height:.92}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.bar{position:sticky;top:0;z-index:40;background:rgba(242,241,238,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar .name{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.bar .name span{color:var(--orange)}
+.bar nav{display:flex;gap:22px;flex-wrap:wrap}
+.bar nav a{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.bar nav a:hover{color:var(--orange)}
+@media (max-width:700px){.bar nav{gap:14px}.bar nav a.hide-s{display:none}}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:5fr 7fr;min-height:calc(100svh - 56px);border-bottom:1px solid var(--line)}
+.hero-photo{background:var(--black);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.05)}
+.hero-photo .tag{position:absolute;left:20px;top:20px;color:#fff;background:rgba(0,0,0,.35);padding:6px 10px}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between;padding:40px max(20px,4vw) 36px}
+.hero-top{display:flex;justify-content:space-between;color:var(--ink-2)}
+.hero h1{font-size:clamp(52px,8.6vw,128px);margin-top:40px}
+.hero h1 .dash{display:inline-block;width:.9em;height:.09em;background:var(--ink);vertical-align:.28em;margin-left:.12em}
+.hero .lede{font-size:clamp(28px,3.6vw,50px);line-height:1.05;margin-top:22px;color:var(--ink)}
+.hero .lede em{color:var(--orange)}
+.hero-foot{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;align-items:end}
+.hero-foot p.mono{color:var(--ink-2);max-width:34ch}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;justify-self:end}
+.cta:hover{background:var(--orange)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-photo{height:72vw;max-height:520px}
+  .hero-foot{grid-template-columns:1fr}
+  .cta{justify-self:start}
+}
+
+/* ---------- about ---------- */
+.about{padding:110px 0;border-bottom:1px solid var(--line)}
+.about .grid{display:grid;grid-template-columns:7fr 5fr;gap:6vw;align-items:end}
+.about h2{font-size:clamp(84px,14vw,200px);line-height:.8;letter-spacing:-.02em}
+.about .copy p{font-size:17px;color:var(--ink-2);margin-top:16px;max-width:52ch}
+.about .copy p:first-child{margin-top:0;color:var(--ink);font-size:19px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+.meta div span{display:block}
+.meta .k{font-family:var(--sans);font-size:13px;color:var(--ink-3)}
+.meta .v{font-family:var(--sans);font-size:14px;font-weight:700;margin-top:2px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.skills span{border:1px solid var(--ink);border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+@media (max-width:900px){.about .grid{grid-template-columns:1fr}.meta{grid-template-columns:1fr}}
+
+/* ---------- index ---------- */
+.index{padding:100px 0;background:var(--white);border-bottom:1px solid var(--line)}
+.index-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.index-head h2{font-size:clamp(44px,6vw,84px)}
+.index-head .serif{font-size:clamp(24px,2.6vw,34px);color:var(--ink-2)}
+.row{display:grid;grid-template-columns:70px 1fr 1fr 40px;gap:16px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line);transition:padding .25s ease,color .25s ease}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{padding-left:14px;color:var(--orange)}
+.row .t{font-weight:700;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1}
+.row .d{color:var(--ink-2)}
+.row .arrow{text-align:right;font-size:22px}
+@media (max-width:760px){.row{grid-template-columns:44px 1fr}.row .d,.row .arrow{display:none}}
+
+/* ---------- projects ---------- */
+.project{padding:90px 0;border-bottom:1px solid var(--line)}
+.project:nth-of-type(even){background:var(--white)}
+.p-top{display:flex;justify-content:space-between;gap:16px;color:var(--ink-2);margin-bottom:34px;flex-wrap:wrap}
+.p-top .badge{color:var(--orange)}
+.p-split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:start}
+.p-split.flip > :first-child{order:2}
+.p-title{font-size:clamp(46px,6.4vw,96px)}
+.p-lede{font-size:clamp(24px,2.5vw,34px);line-height:1.12;margin-top:22px}
+.p-body p{color:var(--ink-2);margin-top:14px;max-width:58ch}
+.p-hero{background:var(--paper);overflow:hidden}
+.p-hero img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.p-strip{display:grid;gap:12px;margin-top:12px}
+.p-strip.c2{grid-template-columns:1fr 1fr}
+.p-strip.c3{grid-template-columns:repeat(3,1fr)}
+.p-strip.c4{grid-template-columns:repeat(4,1fr)}
+figure{margin:0;position:relative;overflow:hidden;background:var(--paper)}
+figure img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .5s ease}
+figure:hover img{transform:scale(1.03)}
+figure.contain img{object-fit:contain;background:#fff}
+figcaption{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);padding:8px 0 0}
+.project:nth-of-type(even) figcaption{background:var(--white)}
+.project:nth-of-type(odd) figcaption{background:var(--paper)}
+.p-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+.p-meta .k{font-size:13px;color:var(--ink-3)}
+.p-meta .v{font-size:14px;font-weight:700}
+.p-3d{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-top:12px}
+.p-3d .frame{background:var(--paper);padding:14px;display:flex;flex-direction:column}
+.p-3d iframe{width:100%;flex:1;min-height:720px;border:0;background:var(--paper)}
+.p-3d .illo{background:#FBF6EC;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}
+.p-3d .illo img{max-width:300px;width:100%;aspect-ratio:auto;object-fit:contain}
+@media (max-width:900px){
+  .p-split{grid-template-columns:1fr}
+  .p-split.flip > :first-child{order:0}
+  .p-strip.c3,.p-strip.c4{grid-template-columns:1fr 1fr}
+  .p-meta{grid-template-columns:1fr}
+  .p-3d{grid-template-columns:1fr}
+  .p-3d iframe{min-height:820px}
+  .p-3d .illo img{max-width:220px}
+}
+
+/* ---------- gallery ---------- */
+.gallery{padding:100px 0;border-bottom:1px solid var(--line)}
+.gallery h2{font-size:clamp(44px,6vw,84px)}
+.gallery .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.gallery .intro p{max-width:44ch;color:var(--ink-2)}
+.g-grid{columns:4 220px;column-gap:12px}
+.g-grid figure{break-inside:avoid;margin-bottom:12px;background:none}
+.g-grid figure img{aspect-ratio:auto;height:auto}
+.g-grid figcaption{background:none}
+
+/* ---------- contact ---------- */
+.contact{background:var(--black);color:#F2F1EE;padding:100px 0 40px}
+.contact .top{display:flex;justify-content:space-between;color:#9c9a95;margin-bottom:60px;flex-wrap:wrap;gap:12px}
+.contact h2{font-size:clamp(58px,10vw,150px);color:#fff}
+.contact h2 .serif{font-weight:400;letter-spacing:0;color:var(--orange)}
+.contact .sub{color:#bdbab4;max-width:46ch;margin-top:20px}
+.links{margin-top:60px;border-top:1px solid rgba(255,255,255,.18)}
+.links a,.links div{display:flex;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.18);flex-wrap:wrap}
+.links .k{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#9c9a95}
+.links .v{font-weight:700;font-size:clamp(18px,2.4vw,28px);letter-spacing:-.01em;overflow-wrap:anywhere}
+.links a:hover .v{color:var(--orange)}
+.foot{display:flex;justify-content:space-between;margin-top:60px;color:#7d7b76;flex-wrap:wrap;gap:12px}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Jiratchaya S<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#gallery" class="hide-s">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-photo">
+    <img src="img/portrait.jpg" alt="Jiratchaya Somyarat">
+    <span class="tag mono">Birmingham, UK</span>
+  </div>
+  <div class="hero-text">
+    <div class="hero-top mono"><span>Concept</span><span>Experience</span><span>Space</span></div>
+    <div>
+      <h1 class="big">Meet the experience designer<span class="dash" aria-hidden="true"></span></h1>
+      <p class="lede serif">who designs how a space <em>feels</em> before anything gets built.</p>
+    </div>
+    <div class="hero-foot">
+      <p class="mono">Jiratchaya Somyarat. Trained in theatre design, now working on immersive events, exhibitions and brand experiences.</p>
+      <a class="cta" href="#work">See the work <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid">
+      <h2 class="serif">about<br>me.</h2>
+      <div class="copy">
+        <p>Hi, I'm Jiratchaya. I start every project the way a set starts: empty. The question isn't what to put in the space, but what the space needs to make someone feel.</p>
+        <p>My background is in theatre design, scenic painting and prop-making, so I still think like a maker. Every concept gets tested against how it would be built, painted, lit and walked through.</p>
+        <p>Today I work on immersive brand activations, exhibitions and live events, from the first sketch to the guest journey.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span class="k">Based in</span><span class="v">Birmingham, UK. Open to UK &amp; Europe</span></div>
+      <div><span class="k">MA</span><span class="v">Art &amp; Project Management, Birmingham City University</span></div>
+      <div><span class="k">BA</span><span class="v">Theatre Design, Thammasat University, Thailand</span></div>
+    </div>
+    <div class="skills">
+      <span>Concept development</span><span>Spatial storytelling</span><span>Guest journey mapping</span><span>Exhibition design</span><span>Scenic painting</span><span>Floor planning</span><span>SketchUp</span><span>Procreate</span><span>Mood-boarding</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDEX ============ -->
+<section class="index" id="work">
+  <div class="wrap">
+    <div class="index-head">
+      <h2 class="big">Selected work</h2>
+      <span class="serif">five ways into a space</span>
+    </div>
+    <a class="row" href="#cha-yen"><span class="mono">01</span><span class="t">Cha-Yen: The Orange Hour</span><span class="d">Self-initiated multisensory pop-up</span><span class="arrow" aria-hidden="true">↘</span></a>
+    <a class="row" href="#alice"><span class="mono">02</span><span class="t">Alice in Borderlands 3</span><span class="d">Speculative immersive activation</span><span class="arrow" aria-hidden="true">↘</span></a>
+    <a class="row" href="#infectious"><span class="mono">03</span><span class="t">Infectious &amp; Hydra Heat</span><span class="d">Live event concepts</span><span class="arrow" aria-hidden="true">↘</span></a>
+    <a class="row" href="#sweat"><span class="mono">04</span><span class="t">Sweat &amp; Tears</span><span class="d">MA solo exhibition</span><span class="arrow" aria-hidden="true">↘</span></a>
+    <a class="row" href="#kite"><span class="mono">05</span><span class="t">Let's Go Fly a Kite</span><span class="d">Group exhibition, identity &amp; web</span><span class="arrow" aria-hidden="true">↘</span></a>
+  </div>
+</section>
+
+<!-- ============ 01 CHA-YEN ============ -->
+<section class="project" id="cha-yen">
+  <div class="wrap">
+    <div class="p-top mono"><span>Project 01</span><span class="badge">Self-initiated experiment</span><span>2026</span></div>
+    <div class="p-split">
+      <div>
+        <h3 class="p-title big">Cha-Yen: The Orange Hour</h3>
+        <p class="p-lede serif">A Bangkok street-tea stall you walk into through the front of a tuk-tuk.</p>
+        <div class="p-body">
+          <p>A self-initiated experiment: how could Thai iced tea and Bangkok street-food culture become a small, multisensory pop-up? Guests step through a life-size tuk-tuk gateway, and their first view is framed like a stage: the tea cart, a vendor greeting them with a wai, and plastic stools under a striped market umbrella.</p>
+          <p>The route runs from a tea wall where visitors smell loose tea, to a live high-pour show, to the counter, then out to street seating and a photo spot. Backdrop flats hide the staff area, and two staff entrances lead straight behind the counters so the guest route stays clear.</p>
+          <p>I took it from a front sketch to a measured floor plan, then taught myself SketchUp for iPad to build it in 3D and check scale, sightlines and walkway widths.</p>
+        </div>
+      </div>
+      <figure class="p-hero"><img src="img/cy-front.jpg" alt="SketchUp front view of the Cha-Yen pop-up through the tuk-tuk gateway"><figcaption>SketchUp model, the guest's first view</figcaption></figure>
+    </div>
+    <div class="p-strip c3" style="margin-top:40px">
+      <figure class="contain"><img src="img/cy-sketch.jpg" alt="Front-view sketch of the tuk-tuk gateway"><figcaption>Front sketch</figcaption></figure>
+      <figure class="contain"><img src="img/cy-plan1.jpg" alt="Hand-drawn floor plan with guest journey and staff entrances"><figcaption>Floor plan v1, 6 × 5 m</figcaption></figure>
+      <figure class="contain"><img src="img/cy-plan2.jpg" alt="Refined floor plan v2 with six-stop visitor journey" style="background:#F6EBDD"><figcaption>Floor plan v2, 4 × 4 m</figcaption></figure>
+    </div>
+    <div class="p-strip c3">
+      <figure><img src="img/cy-persp.jpg" alt="SketchUp perspective view"><figcaption>3D perspective</figcaption></figure>
+      <figure class="contain"><img src="img/cy-top.jpg" alt="SketchUp top view" style="background:#CDCCC7"><figcaption>Top view</figcaption></figure>
+      <figure><img src="img/cy-side.jpg" alt="SketchUp side view with seating"><figcaption>Street seating</figcaption></figure>
+    </div>
+    <div class="p-3d">
+      <div class="frame">
+        <span class="mono" style="color:var(--orange);margin-bottom:10px">Explore the space in 3D</span>
+        <iframe src="../cha-yen-3d.html" title="Interactive 3D model of Cha-Yen: The Orange Hour" loading="lazy"></iframe>
+      </div>
+      <div class="illo">
+        <img src="img/cy-pour.png" alt="Illustration of a Thai tea high pour into a glass of iced cha yen">
+        <span class="mono" style="color:var(--ink-3);margin-top:14px;text-align:center">Brand illustration, the high pour</span>
+      </div>
+    </div>
+    <div class="p-meta">
+      <div><span class="k">My role</span><br><span class="v">Concept, spatial planning &amp; 3D</span></div>
+      <div><span class="k">Type</span><br><span class="v">Multisensory pop-up</span></div>
+      <div><span class="k">Tools</span><br><span class="v">Procreate, SketchUp for iPad</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 ALICE ============ -->
+<section class="project" id="alice">
+  <div class="wrap">
+    <div class="p-top mono"><span>Project 02</span><span class="badge">Self-initiated concept</span><span>Netflix · speculative</span></div>
+    <div class="p-split flip">
+      <div>
+        <h3 class="p-title big">Alice in Borderlands 3</h3>
+        <p class="p-lede serif">What if a Netflix launch was a game you had to survive?</p>
+        <div class="p-body">
+          <p>I noticed the new season was barely promoted outside Asia, even though the show is hugely popular there, so I set myself a brief: how would I build curiosity for it if I were on the campaign?</p>
+          <p>My answer is "Alice 3", a walk-through maze in a high-footfall spot in central London, near the London Eye, timed around the release. I mapped the show's rhythm of chaos, suspicion, relief and chaos again onto a run of rooms: a character line-up at the entrance, a poison train carriage, a bingo tower and a final kick-the-bottle stage. Scenic texture and projection carry the mood from room to room.</p>
+        </div>
+      </div>
+      <figure class="p-hero"><img src="img/alice-mood.jpg" alt="Alice in Borderlands mood board"><figcaption>Mood board</figcaption></figure>
+    </div>
+    <div class="p-strip c2" style="margin-top:40px">
+      <figure><img src="img/alice-box.jpg" alt="Activation packaging concept render"><figcaption>Activation concept</figcaption></figure>
+      <figure class="contain"><img src="img/alice-plan.jpg" alt="Alice in Borderlands floor plan"><figcaption>Maze floor plan</figcaption></figure>
+    </div>
+    <div class="p-meta">
+      <div><span class="k">My role</span><br><span class="v">Concept design</span></div>
+      <div><span class="k">Type</span><br><span class="v">Immersive brand activation</span></div>
+      <div><span class="k">Focus</span><br><span class="v">Mood-boarding, floor planning, scenic texture</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 INFECTIOUS ============ -->
+<section class="project" id="infectious">
+  <div class="wrap">
+    <div class="p-top mono"><span>Project 03</span><span class="badge">Speculative event concepts</span><span>Halloween · Festival</span></div>
+    <div class="p-split">
+      <div>
+        <h3 class="p-title big">Infectious &amp; Hydra Heat</h3>
+        <p class="p-lede serif">"Once you enter, it spreads."</p>
+        <div class="p-body">
+          <p><strong>Infectious</strong> is a Halloween activation set in a quarantine rave zone where containment has failed and the thing spreading is uncontrollable fun. Guests pass through a decontamination-tunnel entrance, biohazard signage and "scanner" sounds into a main stage framed by scaffolding and hazard tape.</p>
+          <p><strong>Hydra Heat</strong> uses the same thinking on a festival world built on fire meeting water: a main stage, a misted "hydro garden" rest zone and a VIP lounge that flips the senses.</p>
+        </div>
+      </div>
+      <figure class="p-hero"><img src="img/inf-tunnel.jpg" alt="Decontamination tunnel entrance concept"><figcaption>Infectious, decon tunnel entrance</figcaption></figure>
+    </div>
+    <div class="p-strip c4" style="margin-top:40px">
+      <figure><img src="img/inf-sign.jpg" alt="Infectious hazard signage concept"><figcaption>Hazard signage</figcaption></figure>
+      <figure><img src="img/inf-stage.jpg" alt="Infectious stage concept"><figcaption>Infectious stage</figcaption></figure>
+      <figure><img src="img/hydra-stage.jpg" alt="Hydra Heat main stage render"><figcaption>Hydra Heat main stage</figcaption></figure>
+      <figure><img src="img/hydra-vip.jpg" alt="Hydra Heat VIP lounge render"><figcaption>Hydra Heat VIP lounge</figcaption></figure>
+    </div>
+    <div class="p-meta">
+      <div><span class="k">My role</span><br><span class="v">Concept &amp; spatial design</span></div>
+      <div><span class="k">Type</span><br><span class="v">Live events</span></div>
+      <div><span class="k">Focus</span><br><span class="v">Colour, lighting, guest journey</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 SWEAT & TEARS ============ -->
+<section class="project" id="sweat">
+  <div class="wrap">
+    <div class="p-top mono"><span>Project 04</span><span class="badge">MA solo project</span><span>Birmingham</span></div>
+    <div class="p-split flip">
+      <div>
+        <h3 class="p-title big">Sweat &amp; Tears</h3>
+        <p class="p-lede serif">Making a city feel its own history, not just know it.</p>
+        <div class="p-body">
+          <p>My MA solo exhibition on Birmingham's history of child labour in the Industrial era. The aim was for local people, especially children and families, to feel how hard those lives were, honour the people who lived them, and notice how different life is now.</p>
+          <p>It ran in a public space with real limits on what I could build, so I split it into three zones: one on child labour in Birmingham and around the world, one on shared neighbourhood history, and a workshop where parents and children make something together, so they take part in the history rather than just look at it.</p>
+        </div>
+      </div>
+      <figure class="p-hero"><img src="img/st-concept.jpg" alt="Sweat and Tears exhibition concept"><figcaption>Exhibition concept</figcaption></figure>
+    </div>
+    <div class="p-strip" style="margin-top:40px">
+      <figure><img src="img/st-strategy.jpg" alt="Sweat and Tears engagement strategy" style="aspect-ratio:16/7"><figcaption>Engagement strategy</figcaption></figure>
+    </div>
+    <div class="p-meta">
+      <div><span class="k">My role</span><br><span class="v">Concept, curation &amp; project management</span></div>
+      <div><span class="k">Type</span><br><span class="v">Exhibition</span></div>
+      <div><span class="k">Audience</span><br><span class="v">Birmingham families &amp; young people</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 KITE ============ -->
+<section class="project" id="kite">
+  <div class="wrap">
+    <div class="p-top mono"><span>Project 05</span><span class="badge">Group exhibition</span><span>BCU Net Zero Carbon Initiative</span></div>
+    <div class="p-split">
+      <div>
+        <h3 class="p-title big">Let's Go Fly a Kite</h3>
+        <p class="p-lede serif">A zero-waste exhibition about identity, told through kites.</p>
+        <div class="p-body">
+          <p>A group exhibition made with artist Lucy Tomlins for BCU's Net Zero Carbon Initiative. It had to meet a strict zero-waste standard while still celebrating art, individuality and diversity, so we used the kite as a symbol of personality and culture, made only from planned, non-wasted materials.</p>
+          <p>I was the group's internal communicator, keeping everyone on schedule, and the web designer and content editor for the project site. I also designed the kite logo used across the exhibition's promotion.</p>
+        </div>
+      </div>
+      <figure class="p-hero"><img src="img/kite-wall.jpg" alt="Let's Go Fly a Kite concept development wall"><figcaption>Concept development wall</figcaption></figure>
+    </div>
+    <div class="p-strip c3" style="margin-top:40px">
+      <figure class="contain"><img src="img/kite-logo.jpg" alt="Let's Go Fly a Kite logo"><figcaption>Logo</figcaption></figure>
+      <figure><img src="img/kite-web.jpg" alt="Website design"><figcaption>Website design</figcaption></figure>
+      <figure><img src="img/kite-full.jpg" alt="Let's Go Fly a Kite website screenshot"><figcaption>Project website</figcaption></figure>
+    </div>
+    <div class="p-meta">
+      <div><span class="k">My role</span><br><span class="v">Internal comms, web &amp; content, logo</span></div>
+      <div><span class="k">Type</span><br><span class="v">Group exhibition</span></div>
+      <div><span class="k">With</span><br><span class="v">Lucy Tomlins &amp; MA cohort</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="intro">
+      <h2 class="big">Everything else</h2>
+      <p>Scenic paint textures, set builds, sketches and freelance illustration: the craft behind the projects.</p>
+    </div>
+    <div class="g-grid">
+      <figure><img src="img/setstudy.jpg" alt="Scenic set with torii gate" loading="lazy"><figcaption>Scenic set</figcaption></figure>
+      <figure><img src="img/tx-drapery.jpg" alt="Painted fabric drapery study" loading="lazy"><figcaption>Painted drapery study</figcaption></figure>
+      <figure><img src="img/bts-build.jpg" alt="Backstage set build" loading="lazy"><figcaption>Set build, backstage</figcaption></figure>
+      <figure><img src="img/tx-brick.jpg" alt="Painted brick wall texture" loading="lazy"><figcaption>Brick, scenic paint</figcaption></figure>
+      <figure><img src="img/freak.jpg" alt="Freak Carnival concept sketch" loading="lazy"><figcaption>Freak Carnival sketch</figcaption></figure>
+      <figure><img src="img/tx-gold.jpg" alt="Gold leaf flat painting" loading="lazy"><figcaption>Gold leaf finish</figcaption></figure>
+      <figure><img src="img/illo-1.jpg" alt="Freelance illustration" loading="lazy"><figcaption>Freelance illustration</figcaption></figure>
+      <figure><img src="img/bts-rig.jpg" alt="Stage lighting rig" loading="lazy"><figcaption>Stage &amp; lighting rig</figcaption></figure>
+      <figure><img src="img/tx-tile.jpg" alt="Painted tile texture" loading="lazy"><figcaption>Old tile, scenic paint</figcaption></figure>
+      <figure><img src="img/hydra-id.jpg" alt="Hydra Heat festival identity" loading="lazy"><figcaption>Hydra Heat identity</figcaption></figure>
+      <figure><img src="img/bts-crew.jpg" alt="Scenic crew at work" loading="lazy"><figcaption>Scenic crew on site</figcaption></figure>
+      <figure><img src="img/tx-wood.jpg" alt="Painted wood texture" loading="lazy"><figcaption>Wood grain, scenic paint</figcaption></figure>
+      <figure><img src="img/xmas.jpg" alt="Seasonal activation concept" loading="lazy"><figcaption>Seasonal activation concept</figcaption></figure>
+      <figure><img src="img/tx-costume.jpg" alt="Painted costume study" loading="lazy"><figcaption>Costume fabric study</figcaption></figure>
+      <figure><img src="img/illo-2.jpg" alt="Freelance illustration" loading="lazy"><figcaption>Freelance illustration</figcaption></figure>
+      <figure><img src="img/hydra-seat.jpg" alt="Hydra Heat seating zone render" loading="lazy"><figcaption>Hydra Heat seating zone</figcaption></figure>
+      <figure><img src="img/tx-concrete.jpg" alt="Painted concrete texture" loading="lazy"><figcaption>Concrete, scenic paint</figcaption></figure>
+      <figure><img src="img/hydra-hl.jpg" alt="Hydra Heat interactive highlights" loading="lazy"><figcaption>Hydra Heat highlights</figcaption></figure>
+      <figure><img src="img/fest-brand.jpg" alt="Festival branding design" loading="lazy"><figcaption>Festival branding</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="top mono"><span>Contact</span><span>Open to work</span><span>2026</span></div>
+    <h2 class="big">Let's build <span class="serif">a space.</span></h2>
+    <p class="sub">Open to concept, experience and spatial design roles across the UK and Europe: full-time, contract or freelance.</p>
+    <div class="links">
+      <a href="mailto:jiratchaya.somyarat01@gmail.com"><span class="k">Email</span><span class="v">jiratchaya.somyarat01@gmail.com</span></a>
+      <a href="https://linkedin.com/in/jiratchaya-somyarat-378b46207" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">jiratchaya-somyarat</span></a>
+      <a href="tel:+447788578708"><span class="k">Phone</span><span class="v">+44 7788 578708</span></a>
+    </div>
+    <div class="foot mono"><span>© Jiratchaya Somyarat</span><span>Birmingham, UK</span></div>
+  </div>
+</section>
+
+</body>
+</html>
