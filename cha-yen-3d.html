@@ -1,0 +1,280 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cha-Yen: The Orange Hour — 3D model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one working column — title, 3D viewer, view buttons, toggles, key. */
+:root{
+  --bg:#F4EFE5; --surface:#FBF8F2; --fg:#1B1712; --muted:#5C5344; --line:rgba(27,23,18,0.14);
+  --accent:#B23A2E; --accent-fg:#FBF8F2; --scene:#EAE3D6;
+  --display:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --body:"Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,4vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:65ch}
+.viewer{position:relative;width:100%;aspect-ratio:16/10;background:var(--scene);border:1px solid var(--line);border-radius:0;overflow:hidden;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:4px 8px;border-radius:6px;pointer-events:none}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+button{font:500 14px var(--body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.note{font-size:13px;color:var(--muted);margin:0;max-width:75ch}
+.err{color:var(--accent);font-size:14px;padding:16px}
+</style>
+
+<div class="wrap">
+
+  <div class="viewer" id="viewer"><div class="hint" id="hint">Drag to rotate · scroll to zoom</div></div>
+
+  <div class="controls" role="group" aria-label="Camera views">
+    <span class="label">Views</span>
+    <button id="v-over" aria-pressed="true">Overview</button>
+    <button id="v-top" aria-pressed="false">Top plan</button>
+    <button id="v-guest" aria-pressed="false">Guest at entrance</button>
+    <button id="v-seat" aria-pressed="false">From the seating</button>
+    <button id="v-tea" aria-pressed="false">From the tea wall</button>
+    <button id="v-back" aria-pressed="false">From backstage</button>
+  </div>
+  <div class="controls" role="group" aria-label="Show or hide">
+    <span class="label">Show</span>
+    <button id="t-flats" aria-pressed="true">Backdrops</button>
+    <button id="t-path" aria-pressed="true">Guest journey</button>
+    <button id="t-staff" aria-pressed="true">Staff routes</button>
+    <button id="t-labels" aria-pressed="true">Labels</button>
+  </div>
+
+  <div class="key">
+    <span><i class="sw" style="background:#d2553c"></i>Tuk-tuk arch</span>
+    <span><i class="sw" style="background:#e3a64a"></i>Counter and food cart</span>
+    <span><i class="sw" style="background:#f2d44e"></i>Tea wall</span>
+    <span><i class="sw" style="background:#5f9e6e"></i>Tables</span>
+    <span><i class="sw" style="background:#a98bd6"></i>Stools</span>
+    <span><i class="sw" style="background:#f2a9c4"></i>Umbrella</span>
+    <span><i class="sw" style="background:#a9c3ef"></i>Staff area</span>
+    <span><i class="sw" style="background:#c8442b"></i>Guest journey</span>
+    <span><i class="sw" style="background:#2f8a4c"></i>Staff in and out</span>
+  </div>
+  <p class="note">Blockout built from the v1 floor plan (6 × 5 m, 1 m grid). Drag to rotate, scroll or pinch to zoom. Heights are design estimates: backdrops 2.4 m, tuk-tuk arch 3.1 m with a 2.3 m × 2.4 m opening, counter 1 m.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+const host=document.getElementById('viewer');
+if(!window.THREE||!THREE.OrbitControls){host.innerHTML='<p class="err">The 3D viewer could not load. Refresh the page to try again.</p>';return;}
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.insertBefore(renderer.domElement,host.firstChild);
+
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,1.6,0.05,100);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=0.08;
+controls.maxPolarAngle=Math.PI/2-0.02;controls.minDistance=1;controls.maxDistance=25;
+
+function readBg(){const c=getComputedStyle(document.documentElement).getPropertyValue('--scene').trim()||'#efebe5';scene.background=new THREE.Color(c);}
+readBg();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readBg);}catch(e){}
+new MutationObserver(readBg).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8070,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.7);
+sun.position.set(4,9,6);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:25});
+scene.add(sun);
+
+const W=6,D=5;
+const P=(X,Z,y)=>new THREE.Vector3(X-W/2,y||0,D/2-Z);
+const mat=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.85,metalness:0},o||{}));
+
+function box(w,h,d,color,X,Z,y,rotY,group,opts){
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,opts));
+  m.position.copy(P(X,Z,y+h/2));m.rotation.y=rotY||0;m.castShadow=true;m.receiveShadow=true;
+  (group||scene).add(m);return m;
+}
+function between(a,b,h,t,color,group){
+  const p1=P(a[0],a[1]),p2=P(b[0],b[1]);
+  const dx=p2.x-p1.x,dz=p2.z-p1.z,len=Math.hypot(dx,dz);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(len,h,t),mat(color));
+  m.position.set((p1.x+p2.x)/2,h/2,(p1.z+p2.z)/2);m.rotation.y=-Math.atan2(dz,dx);
+  m.castShadow=true;m.receiveShadow=true;group.add(m);return m;
+}
+function cyl(r,h,color,X,Z,y,group){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),mat(color));
+  m.position.copy(P(X,Z,y+h/2));m.castShadow=true;m.receiveShadow=true;(group||scene).add(m);return m;
+}
+
+/* Floor, staff zones, grid, site outline */
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,D),mat(0xf3efe8));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(40,40),mat(0xd9d3ca));
+ground.rotation.x=-Math.PI/2;ground.position.y=-0.01;ground.receiveShadow=true;scene.add(ground);
+function patch(x0,z0,x1,z1){const g=new THREE.PlaneGeometry(x1-x0,z1-z0);const m=new THREE.Mesh(g,mat(0xa9c3ef));
+  m.rotation.x=-Math.PI/2;m.position.copy(P((x0+x1)/2,(z0+z1)/2,0.004));m.receiveShadow=true;scene.add(m);}
+patch(0,4.05,6,5);patch(0,0.95,0.45,4.05);patch(4.7,3.45,6,4.05);
+const gridMat=new THREE.LineBasicMaterial({color:0x8f877c,transparent:true,opacity:0.35});
+const gpts=[];
+for(let x=0;x<=W;x++){gpts.push(P(x,0,0.006),P(x,D,0.006));}
+for(let z=0;z<=D;z++){gpts.push(P(0,z,0.006),P(W,z,0.006));}
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gpts),gridMat));
+
+/* Backdrop flats */
+const flats=new THREE.Group();scene.add(flats);
+const FLAT=0xe8e2d8,FH=2.4,FT=0.05;
+[
+ [[2.13,4.03],[4.0,4.03]],[[4.0,4.03],[4.56,4.26]],
+ [[0.5,4.03],[0.97,4.29]],[[0.47,4.03],[0.47,1.0]],
+ [[0.59,3.42],[1.35,3.88]],[[1.0,3.59],[1.76,3.59]],
+ [[5.33,3.65],[5.82,3.38]],[[5.74,3.15],[5.91,2.35]],[[5.91,2.24],[5.91,1.71]],
+ [[4.0,0.09],[5.94,0.09]],[[0.12,0.15],[0.76,0.44]]
+].forEach(s=>between(s[0],s[1],FH,FT,FLAT,flats));
+
+/* Tuk-tuk arch traced from the front sketch: curved body, sign panel, roof light, headlights, wheel-arch bases */
+const ARCH_SHAPES=[{"pts": [[1.2375, 0.0], [1.2375, 1.855], [1.2625, 2.0776], [1.35, 2.2446], [1.475, 2.3373], [1.825, 2.3929], [2.4, 2.4301], [2.975, 2.3929], [3.325, 2.3373], [3.45, 2.2446], [3.5375, 2.0776], [3.5625, 1.855], [3.5625, 0.0], [3.9375, 0.0], [3.9375, 0.2226], [3.8625, 0.2782], [3.875, 0.5936], [3.9125, 0.8904], [3.925, 1.3356], [3.8875, 1.7066], [3.8625, 2.0034], [3.85, 2.1889], [3.8625, 2.2816], [3.8, 2.3744], [3.65, 2.5043], [3.425, 2.597], [3.175, 2.6341], [2.85, 2.6526], [2.4, 2.6638], [1.95, 2.6526], [1.625, 2.6341], [1.375, 2.597], [1.15, 2.5043], [1.0, 2.3744], [0.9375, 2.2816], [0.95, 2.1889], [0.9375, 2.0034], [0.9125, 1.7066], [0.875, 1.3356], [0.8875, 0.8904], [0.925, 0.5936], [0.9375, 0.2782], [0.8625, 0.2226], [0.8625, 0.0]], "z0": 0.05, "z1": 0.85, "c": "0xd2553c"}, {"pts": [[3.1625, 2.7138], [3.1564, 2.7604], [3.1384, 2.8038], [3.1098, 2.8411], [3.0725, 2.8697], [3.0291, 2.8877], [2.9825, 2.8938], [1.8175, 2.8938], [1.7709, 2.8877], [1.7275, 2.8697], [1.6902, 2.8411], [1.6616, 2.8038], [1.6436, 2.7604], [1.6375, 2.7138], [1.6375, 2.4802], [1.6436, 2.4336], [1.6616, 2.3902], [1.6902, 2.3529], [1.7275, 2.3243], [1.7709, 2.3063], [1.8175, 2.3002], [2.9825, 2.3002], [3.0291, 2.3063], [3.0725, 2.3243], [3.1098, 2.3529], [3.1384, 2.3902], [3.1564, 2.4336], [3.1625, 2.4802]], "z0": -0.06, "z1": 0.3, "c": "0x2c2a27"}, {"pts": [[3.0925, 2.7038], [3.0884, 2.7349], [3.0764, 2.7638], [3.0574, 2.7887], [3.0325, 2.8077], [3.0036, 2.8197], [2.9725, 2.8238], [1.8275, 2.8238], [1.7964, 2.8197], [1.7675, 2.8077], [1.7426, 2.7887], [1.7236, 2.7638], [1.7116, 2.7349], [1.7075, 2.7038], [1.7075, 2.4902], [1.7116, 2.4591], [1.7236, 2.4302], [1.7426, 2.4053], [1.7675, 2.3863], [1.7964, 2.3743], [1.8275, 2.3702], [2.9725, 2.3702], [3.0036, 2.3743], [3.0325, 2.3863], [3.0574, 2.4053], [3.0764, 2.4302], [3.0884, 2.4591], [3.0925, 2.4902]], "z0": -0.09, "z1": -0.06, "c": "0xf5efe0"}, {"pts": [[2.5375, 3.0479], [2.5358, 3.0608], [2.5308, 3.0729], [2.5229, 3.0832], [2.5125, 3.0912], [2.5004, 3.0961], [2.4875, 3.0979], [2.3125, 3.0979], [2.2996, 3.0961], [2.2875, 3.0912], [2.2771, 3.0832], [2.2692, 3.0729], [2.2642, 3.0608], [2.2625, 3.0479], [2.2625, 2.9253], [2.2642, 2.9123], [2.2692, 2.9003], [2.2771, 2.8899], [2.2875, 2.8819], [2.2996, 2.877], [2.3125, 2.8753], [2.4875, 2.8753], [2.5004, 2.877], [2.5125, 2.8819], [2.5229, 2.8899], [2.5308, 2.9003], [2.5358, 2.9123], [2.5375, 2.9253]], "z0": 0.0, "z1": 0.25, "c": "0x2c2a27"}, {"pts": [[0.8624999999999998, 0], [1.2249999999999999, 0], [1.2249999999999999, 0.2412], [0.8624999999999998, 0.2412]], "z0": 0.0, "z1": 0.9, "c": "0x2c2a27"}, {"pts": [[3.575, 0], [3.9375, 0], [3.9375, 0.2412], [3.575, 0.2412]], "z0": 0.0, "z1": 0.9, "c": "0x2c2a27"}];
+const ARCH_LIGHTS=[[1.025, 1.24285], [3.775, 1.24285]];
+ARCH_SHAPES.forEach(sh=>{
+  const shape=new THREE.Shape(sh.pts.map(q=>new THREE.Vector2(q[0]-W/2,q[1])));
+  const g=new THREE.ExtrudeGeometry(shape,{depth:sh.z1-sh.z0,bevelEnabled:false,curveSegments:8});
+  const msh=new THREE.Mesh(g,mat(Number(sh.c)));msh.position.z=D/2-sh.z1;msh.castShadow=true;msh.receiveShadow=true;scene.add(msh);
+});
+ARCH_LIGHTS.forEach(([X,h])=>{
+  const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,0.07,28),mat(0x2c2a27));
+  ring.rotation.x=Math.PI/2;ring.position.copy(P(X,0.015,h));scene.add(ring);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.04,28),mat(0xfff3c4,{emissive:0x8a7524}));
+  lens.rotation.x=Math.PI/2;lens.position.copy(P(X,-0.03,h));scene.add(lens);
+});
+
+/* Serving counters, umbrella */
+box(1.8,1.0,0.65,0xe3a64a,2.87,3.28,0);
+const cA=box(1.2,1.0,0.7,0xe3a64a,4.85,3.21,0);
+cA.rotation.y=-Math.atan2(95,180);
+cyl(0.025,2.2,0x55504a,3.92,3.38,0);
+const umb=new THREE.Mesh(new THREE.ConeGeometry(0.75,0.35,16,1,true),mat(0xf2a9c4,{side:THREE.DoubleSide}));
+umb.position.copy(P(3.92,3.38,2.2));umb.castShadow=true;scene.add(umb);
+
+/* Tea wall and screen */
+box(0.3,2.0,1.0,0xf2d44e,0.66,2.5,0);
+for(let i=0;i<5;i++){cyl(0.04,0.22,0x8a4b16,0.84,2.12+i*0.19,1.2);cyl(0.04,0.22,0xc56a22,0.84,2.12+i*0.19,0.75);}
+box(0.08,1.0,0.88,0x1f2328,0.7,1.38,0.6,0,null,{roughness:0.4});
+box(0.06,0.6,0.06,0x55504a,0.7,1.38,0);
+
+/* Tables and stools */
+function table(x0,z0,x1,z1){const w=x1-x0,d=z1-z0;box(w,0.04,d,0x5f9e6e,(x0+x1)/2,(z0+z1)/2,0.66);
+  [[x0+0.05,z0+0.05],[x1-0.05,z0+0.05],[x0+0.05,z1-0.05],[x1-0.05,z1-0.05]].forEach(p=>box(0.04,0.66,0.04,0x3f6e4a,p[0],p[1],0));}
+table(5.06,1.79,5.59,2.35);table(4.36,1.12,4.91,1.62);
+[[4.9,2.22],[4.9,1.9],[5.75,2.22],[5.75,1.9],[4.19,1.5],[4.19,1.21],[5.06,1.5],[5.06,1.21]].forEach(p=>cyl(0.14,0.45,0xa98bd6,p[0],p[1],0));
+
+/* Food cart prop */
+const cart=box(1.0,0.85,0.45,0xe3a64a,5.53,0.65,0.15);
+cart.rotation.y=-Math.atan2(115,35);
+[[5.3,0.25],[5.7,1.05]].forEach(p=>{const w=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.03,8,20),mat(0x2c2a27));
+  w.position.copy(P(p[0],p[1],0.17));w.rotation.y=-Math.atan2(115,35);scene.add(w);});
+
+/* Guest journey */
+const pathGroup=new THREE.Group();scene.add(pathGroup);
+const curve=new THREE.CatmullRomCurve3([P(1.6,0.2,0.02),P(1.5,1.4,0.02),P(1.6,2.4,0.02),P(2.2,2.75,0.02),P(3.2,2.8,0.02),P(4.0,2.55,0.02),P(4.45,2.0,0.02),P(3.95,1.55,0.02),P(3.85,0.95,0.02),P(3.2,0.3,0.02)]);
+const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,160,0.035,8,false),mat(0xc8442b,{emissive:0x5a160b}));
+pathGroup.add(tube);
+const end=curve.getPointAt(1),pre=curve.getPointAt(0.97);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.25,16),mat(0xc8442b,{emissive:0x5a160b}));
+cone.position.copy(end);cone.lookAt(end.clone().add(end.clone().sub(pre)));cone.rotateX(Math.PI/2);pathGroup.add(cone);
+
+/* Staff entrances: two-way green arrows through each gap */
+const staff=new THREE.Group();scene.add(staff);
+const SG=0x2f8a4c;
+function arrow(a,b){
+  const p1=P(a[0],a[1],0.03),p2=P(b[0],b[1],0.03),dir=p2.clone().sub(p1),len=dir.length();
+  const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,len-0.18,10),mat(SG,{emissive:0x0d3018}));
+  shaft.position.copy(p1.clone().add(dir.clone().multiplyScalar((len-0.18)/2/len)));
+  shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());staff.add(shaft);
+  const head=new THREE.Mesh(new THREE.ConeGeometry(0.09,0.2,16),mat(SG,{emissive:0x0d3018}));
+  head.position.copy(p2.clone().sub(dir.clone().normalize().multiplyScalar(0.1)));
+  head.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.clone().normalize());staff.add(head);
+}
+function twoWay(c,n,t){const o=0.09,h=0.5;
+  arrow([c[0]-n[0]*h+t[0]*o,c[1]-n[1]*h+t[1]*o],[c[0]+n[0]*h+t[0]*o,c[1]+n[1]*h+t[1]*o]);
+  arrow([c[0]+n[0]*h-t[0]*o,c[1]+n[1]*h-t[1]*o],[c[0]-n[0]*h-t[0]*o,c[1]-n[1]*h-t[1]*o]);}
+twoWay([1.55,4.16],[0.22,0.97],[0.97,-0.22]);
+twoWay([4.95,3.96],[0.62,0.78],[0.78,-0.62]);
+
+/* Labels */
+const labels=new THREE.Group();scene.add(labels);
+function sprite(text,X,Z,y,opts){
+  opts=opts||{};const round=!!opts.round;
+  const c=document.createElement('canvas'),ctx=c.getContext('2d'),s=4,fs=round?44:30;
+  ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;
+  const tw=ctx.measureText(text).width,w=round?96:tw+40,h=round?96:56;
+  c.width=w*s/2;c.height=h*s/2;ctx.scale(s/2,s/2);
+  ctx.fillStyle=round?'#c8442b':'rgba(255,255,255,0.94)';
+  ctx.beginPath();
+  if(round){ctx.arc(w/2,h/2,44,0,Math.PI*2);}else{const r=14;ctx.moveTo(r,0);ctx.arcTo(w,0,w,h,r);ctx.arcTo(w,h,0,h,r);ctx.arcTo(0,h,0,0,r);ctx.arcTo(0,0,w,0,r);}
+  ctx.fill();
+  ctx.font=`600 ${fs}px Inter, system-ui, sans-serif`;ctx.fillStyle=round?'#fff':'#22201d';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,w/2,h/2+2);
+  const tex=new THREE.CanvasTexture(c);tex.anisotropy=4;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  const k=round?0.0036:0.0062;sp.scale.set(w*k,h*k,1);sp.position.copy(P(X,Z,y));sp.renderOrder=10;labels.add(sp);
+}
+sprite('Tuk-tuk arch',2.4,0.45,3.4);
+sprite('Tea wall',0.66,2.5,2.35);
+sprite('Screen',0.7,1.38,1.95);
+sprite('Serving counter',3.3,3.3,1.35);
+sprite('Seating',5.0,1.75,1.15);
+sprite('Food cart prop',5.5,0.65,1.35);
+sprite('Staff area',3.0,4.55,2.75);
+sprite('Staff entrance 1.2 m',1.55,4.16,1.2);
+sprite('Staff entrance 1 m',4.95,3.96,1.2);
+[['1',1.85,1.4],['2',2.7,2.45],['3',4.1,2.35],['4',3.5,0.95]].forEach(n=>sprite(n[0],n[1],n[2],0.55,{round:true}));
+
+/* Camera views */
+const views={
+  over:{p:[6.2,6.4,8.4],t:[0,0.6,0]},
+  top:{p:[0,10.5,0.01],t:[0,0,0]},
+  guest:{p:[-0.6,1.6,4.6],t:[-0.6,1.25,-1]},
+  seat:{p:[2.25,1.25,1.2],t:[-1.5,1.0,-0.8]},
+  tea:{p:[-2.1,1.6,0.3],t:[1.5,0.9,0.6]},
+  back:{p:[1.2,5.2,-7.2],t:[0,0.6,0.3]}
+};
+let anim=null;
+function go(name,instant){
+  const v=views[name];const p=new THREE.Vector3(...v.p),t=new THREE.Vector3(...v.t);
+  document.querySelectorAll('[id^="v-"]').forEach(b=>b.setAttribute('aria-pressed',String(b.id==='v-'+name)));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(instant||reduce){camera.position.copy(p);controls.target.copy(t);controls.update();return;}
+  anim={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,start:performance.now(),dur:900};
+}
+[['v-over','over'],['v-top','top'],['v-guest','guest'],['v-seat','seat'],['v-tea','tea'],['v-back','back']].forEach(([id,n])=>document.getElementById(id).addEventListener('click',()=>go(n)));
+function toggle(id,obj){const b=document.getElementById(id);b.addEventListener('click',()=>{obj.visible=!obj.visible;b.setAttribute('aria-pressed',String(obj.visible));});}
+toggle('t-flats',flats);toggle('t-path',pathGroup);toggle('t-staff',staff);toggle('t-labels',labels);
+controls.addEventListener('start',()=>{anim=null;document.getElementById('hint').hidden=true;});
+
+function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(host);resize();
+go('over',true);
+
+function tick(now){
+  if(anim){let k=Math.min(1,(now-anim.start)/anim.dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    camera.position.lerpVectors(anim.p0,anim.p1,k);controls.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null;}
+  controls.update();renderer.render(scene,camera);requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+
+</body></html>
